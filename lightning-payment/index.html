@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf7ff"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lightning Payment">
+<title>Lightning Payment ⚡ Das Kartenspiel</title>
+<meta name="description" content="Das Zahlen-Blitz-Kartenspiel online: 20 Zahlen, 20 Tier- und Fruchtkarten, 1 bis 4 Spieler.">
+<meta property="og:title" content="Lightning Payment">
+<meta property="og:description" content="Finde die richtige Tier- oder Fruchtkarte zu jeder Zahl und sammle Punkte.">
+<style>
+:root{--ink:#172a47;--mute:#5f708b;--blue:#497eff;--red:#f35a8c;--gold:#ffbf48;--line:#d5e5f4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}body{margin:0;min-height:100dvh;background:radial-gradient(circle at 5% 0%,#fff5cf 0,transparent 28%),radial-gradient(circle at 95% 14%,#f8e7ff 0,transparent 30%),#eaf6ff;color:var(--ink);font:500 16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}button:focus-visible{outline:3px solid #295bdb;outline-offset:3px}
+main{width:min(1190px,100%);margin:auto;padding:max(14px,env(safe-area-inset-top)) 14px max(50px,env(safe-area-inset-bottom))}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px}.bolt{display:grid;place-items:center;width:57px;height:57px;font-size:30px;background:linear-gradient(135deg,#fff1ad,#ffb437);border:2px solid #e8a82b;border-radius:20px;box-shadow:0 6px 0 #eac465;transform:rotate(-9deg)}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.04;margin:0;font-weight:950;letter-spacing:-.7px}h1 strong{color:#d84685}.sub{color:var(--mute);font-size:13px;font-weight:700;margin:5px 0 0}
+.header a{color:#274e8e;text-decoration:none;background:#fff;border:1px solid #dfe9f8;border-radius:15px;padding:11px 15px;font-size:13px;font-weight:800}
+.hero{display:grid;grid-template-columns:220px minmax(0,1fr) 210px;gap:12px}
+.box{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:24px;padding:17px;box-shadow:0 9px 24px #395b8d13}
+.box h2{margin:0 0 13px;font-size:13px;letter-spacing:.8px;color:#60728c;text-transform:uppercase}
+.mode{display:flex;flex-direction:column;gap:9px}
+.mode button{border:2px solid #e1e9fa;border-radius:14px;background:#f8fbff;color:#344a71;font-weight:850;padding:13px;text-align:left;transition:transform .12s}
+.mode button.active{border-color:#567cef;background:#eaf1ff;color:#294cb6;box-shadow:0 3px 0 #c6d6ff}
+.mode button:active,.btn:active,.picture:active{transform:scale(.97)}
+.how{color:#61728a;font-size:13px;line-height:1.6;margin:18px 0 0}
+.center{background:#fffaf0;border:1px solid #efdfb9;border-radius:24px;padding:17px;position:relative;overflow:hidden;box-shadow:0 9px 24px #a2873612}
+.center:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(15deg,transparent 0 45px,#be94570a 46px 48px)}
+.center>*{position:relative}
+.headline{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.stage{display:inline-flex;align-items:center;gap:7px;border-radius:40px;padding:6px 11px;background:#fff;border:1px solid #eddcb8;font-weight:850;color:#9e7342;font-size:12px}
+.big-no{min-height:178px;display:grid;place-items:center;margin:14px auto 16px;max-width:176px;border:6px solid #ffcd53;border-radius:24px;background:linear-gradient(155deg,#fff,#fff9d6);box-shadow:0 11px 0 #d9b563,0 16px 27px #b58b3e39;transform:perspective(900px) rotateY(-5deg) rotateX(3deg)}
+.big-no span{font-size:clamp(74px,11vw,120px);font-weight:950;color:#1b3050;line-height:1;text-shadow:2px 3px #dce5f6}
+.big-no.closed span{font-size:70px;color:#dca338}
+.instructions{text-align:center;color:#61728a;font-size:13px;min-height:36px;font-weight:650}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{border:0;border-radius:15px;padding:14px 18px;font-weight:850;box-shadow:0 5px 0 #234b8c2c;min-height:51px}
+.btn.primary{background:#3768e4;color:white}
+.btn.secondary{background:#fff;color:#2d4d7b;border:1px solid #d8e6f4}
+.btn.success{background:#16ac7b;color:white}
+.btn:disabled{opacity:.42;cursor:default}
+.scoreline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.scoreline strong{font-size:23px}
+.score{border-radius:13px;background:#f2f7ff;padding:11px 12px;display:flex;align-items:center;justify-content:space-between;margin:9px 0;font-weight:750}
+.score.me{background:#fff1b7;border:1px solid #ffd66b}
+.score b{font-size:22px;color:#2c62d9}
+.info{font-size:12px;line-height:1.6;color:#677991;margin-top:16px}
+.boardwrap{margin-top:13px;padding:17px;border-radius:25px;border:1px solid #ddc19d;background:linear-gradient(125deg,#dfad7a,#f8daae 37%,#e0ad74);box-shadow:0 11px 26px #945f2840}
+.boardtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.boardtop h2{margin:0;color:#583b24;font-size:18px}
+.smallpill{font-size:12px;border-radius:12px;background:#fff5e0dd;color:#7a532d;padding:7px 10px;font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;align-items:stretch}
+.picture{position:relative;min-width:0;min-height:154px;border:4px solid var(--edge,#63a8f4);border-radius:16px;background:var(--paper,#fff);padding:10px 6px;box-shadow:0 6px 0 #00000018,0 7px 12px #29292912;transition:transform .15s,filter .15s;display:flex;align-items:center;justify-content:center}
+.picture:not(:disabled):hover{transform:translateY(-3px)}
+.picture:disabled{opacity:.78;cursor:default}
+.picture:after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;top:6px;right:6px;background:#ffffffb8}
+.icons{width:100%;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));justify-items:center;align-items:center;gap:2px 1px}
+.icons span{display:block;font-size:var(--size,31px);line-height:1.12;filter:drop-shadow(0 1px 0 #fff8)}
+.empty{text-align:center;background:#fff6e8;border:2px dashed #ca9957;border-radius:18px;padding:55px 10px;color:#956d3d;font-weight:800}
+.footer{margin:15px 2px;color:#6b7b94;font-size:12px;text-align:center}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#193458;color:white;border-radius:16px;padding:13px 20px;font-weight:850;box-shadow:0 7px 24px #21335166;z-index:5;max-width:95vw}
+.toast.hidden{display:none}
+.highlight{animation:win .55s ease-out}
+@keyframes win{0%{transform:scale(.96)}50%{transform:scale(1.09)}100%{transform:scale(1)}}
+@media(max-width:850px){.hero{grid-template-columns:1fr 1fr}.center{grid-column:1/-1;grid-row:1}.scoreboard{grid-column:2}.big-no{min-height:125px;max-width:137px}.big-no span{font-size:84px}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.picture{min-height:139px}}
+@media(max-width:540px){main{padding-left:9px;padding-right:9px}.hero{grid-template-columns:1fr 1fr;gap:9px}.box,.center{padding:12px;border-radius:18px}.box h2{font-size:11px}.mode button{padding:10px 8px;font-size:12px}.score{font-size:11px;padding:8px}.score b{font-size:19px}.how{font-size:11px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.picture{min-height:123px;padding:7px 3px;border-width:3px}.icons span{font-size:var(--mobile-size,25px)}.boardwrap{padding:10px;border-radius:17px}.boardtop h2{font-size:15px}.big-no{min-height:130px;margin:9px auto}.header a{font-size:11px;padding:9px}.bolt{width:43px;height:43px;font-size:26px}h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="header">
+<div class="brand"><div class="bolt">⚡</div><div><h1>Lightning <strong>Payment</strong></h1><p class="sub">Das echte Zahlen- und Tierkartenspiel · 1–4 Spieler am iPad</p></div></div>
+<a id="newRoom" href="#">🔗 Eigenes Spiel starten</a>
+</header>
+<section class="hero">
+<aside class="box options">
+<h2>🎯 Schwierigkeit</h2>
+<div class="mode"><button data-level="5">🌱 Einfach · 1–5</button><button data-level="10">🌟 Mittel · 1–10</button><button data-level="20">⚡ Profi · 1–20</button></div>
+<p class="how"><strong>So geht's:</strong> Decke eine Zahl auf. Tippe auf die Karte mit genauso vielen Tieren oder Früchten. Jede richtige Karte bringt <strong>1 Punkt</strong>. Wähle den Spieler und tippe auf die richtige Karte, um einen Punkt zu bekommen.</p>
+</aside>
+<section class="center">
+<div class="headline"><strong>🃏 Die Zahlenkarte</strong><span class="stage" id="round">Runde 1 von 5</span></div>
+<div class="big-no closed" id="numberCard"><span id="numberValue">?</span></div>
+<div class="instructions" id="hint">Decke eine Karte auf, um zu beginnen.</div>
+<div class="controls"><button id="flip" class="btn primary">⚡ Zahlenkarte aufdecken</button><button id="next" class="btn success" hidden>➡️ Nächste Karte</button><button id="again" class="btn secondary" hidden>🔄 Noch einmal</button></div>
+</section>
+<aside class="box scoreboard">
+<h2>🏆 Punktestand</h2><div class="scoreline"><span>Spieler am iPad</span><strong id="playerCount">1 / 4</strong></div>
+<div id="scores"></div><p class="info" id="connection">Verbinden …</p>
+<button class="btn secondary" id="copyLink" style="width:100%;font-size:12px;margin-top:9px">➕ Spieler hinzufügen</button>
+</aside>
+</section>
+<section class="boardwrap">
+<div class="boardtop"><h2>🍎🐰 Finde die passende Bildkarte</h2><span class="smallpill" id="remaining">5 Bildkarten</span></div>
+<div id="cards" class="cards" aria-label="Tier- und Fruchtkarten"></div>
+</section>
+<div class="footer">Auf dem iPad einfach die Karten antippen · 20 Zahlenkarten und 20 passende Bildkarten · Lightning Payment ⚡</div>
+</main><div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id);
+const types={
+1:["rabbit","🐰"],2:["banana","🍌"],3:["apple","🍎"],4:["fish","🐟"],
+5:["strawberry","🍓"],6:["butterfly","🦋"],7:["pear","🍐"],8:["ladybug","🐞"],
+9:["cherry","🍒"],10:["bee","🐝"],11:["banana","🍌"],12:["rabbit","🐰"],
+13:["apple","🍎"],14:["fish","🐟"],15:["strawberry","🍓"],16:["butterfly","🦋"],
+17:["pear","🍐"],18:["ladybug","🐞"],19:["cherry","🍒"],20:["bee","🐝"]
+};
+const colors={rabbit:['#fff9ed','#e6b35a'],fish:['#effaff','#43a9df'],butterfly:['#fbf2ff','#e875b1'],ladybug:['#fff2f3','#eb7070'],bee:['#fffbea','#e9bb48'],apple:['#fff6f5','#eb7474'],banana:['#fffbe8','#d8b15a'],strawberry:['#fff5fb','#eb7bb0'],pear:['#f4ffe9','#83bd54'],cherry:['#fff1f7','#cf5d81']};
+let level=5,players=1,active=0,scores=[0,0,0,0],deck=[],layout=[],round=0,stage='hidden',last=-1,found=[];
+let popTimer;
+function notify(s,bad=false){
+const e=$('toast');e.textContent=s;e.style.background=bad?'#a03251':'#193458';e.classList.remove('hidden');
+clearTimeout(popTimer);popTimer=setTimeout(()=>e.classList.add('hidden'),1800)
+}
+function shuffle(a){
+const b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b
+}
+function reset(newLevel=level){
+level=newLevel;scores=[0,0,0,0];active=0;deck=shuffle(Array.from({length:level},(_,i)=>i+1));
+layout=shuffle(deck);round=0;stage='hidden';last=-1;found=[];render()
+}
+function item(num){
+const [kind,emoji]=types[num],c=colors[kind]||['#fff','#999'];
+const b=document.createElement('button');b.type='button';b.className='picture';
+b.style.setProperty('--paper',c[0]);b.style.setProperty('--edge',c[1]);
+b.setAttribute('aria-label','Bildkarte mit '+num+' '+kind);
+const g=document.createElement('div');g.className='icons';g.setAttribute('aria-hidden','true');
+g.style.setProperty('--cols',num<=3?2:num<=8?3:num<=12?4:5);
+g.style.setProperty('--size',(num<=3?47:num<=8?34:num<=12?28:24)+'px');
+g.style.setProperty('--mobile-size',(num<=3?34:num<=8?25:num<=12?21:18)+'px');
+for(let i=0;i<num;i++){const e=document.createElement('span');e.textContent=emoji;g.append(e)}
+b.append(g);b.disabled=stage!=='revealed';b.onclick=()=>pick(num);return b
+}
+function pick(n){
+if(stage!=='revealed')return;
+const wanted=deck[round];
+if(n!==wanted){notify('Noch nicht! Zähle die Bilder genau.',true);return}
+scores[active]++;found.push(n);last=active;stage=found.length===level?'over':'matched';
+notify('⚡ Richtig! Spieler '+(active+1)+' erhält 1 Punkt.');
+render();
+}
+function render(){
+$('playerCount').textContent=players+' / 4';
+$('round').textContent='Runde '+Math.min(round+1,level)+' von '+level;
+$('remaining').textContent=(level-found.length)+' Bildkarten';
+$('numberValue').textContent=stage==='revealed'||stage==='matched'||stage==='over'?deck[round]:'?';
+$('numberCard').classList.toggle('closed',stage==='hidden');
+$('flip').hidden=stage!=='hidden';$('next').hidden=stage!=='matched';$('again').hidden=stage!=='over';
+document.querySelectorAll('[data-level]').forEach(b=>b.classList.toggle('active',+b.dataset.level===level));
+const scoreEl=$('scores');scoreEl.replaceChildren();
+for(let i=0;i<players;i++){
+const e=document.createElement('button');e.type='button';e.className='score'+(i===active?' me':'');
+e.style.width='100%';e.style.border=i===active?'2px solid #ffc657':'1px solid #dfe7f3';e.style.textAlign='left';
+const label=document.createElement('span');label.textContent='🧒 '+(players===1?'Du':'Spieler '+(i+1))+(i===active?' ✓':'');
+const point=document.createElement('b');point.textContent=scores[i];e.append(label,point);
+e.onclick=()=>{active=i;render();notify('Spieler '+(i+1)+' ist ausgewählt')};scoreEl.append(e)
+}
+if(stage==='over'){
+const max=Math.max(...scores.slice(0,players));const won=scores.slice(0,players).map((s,i)=>s===max?i+1:null).filter(Boolean);
+const p=document.createElement('p');p.className='info';p.style.fontWeight='900';
+p.textContent=won.length>1?'🏆 Unentschieden!':'🏆 Gewinner: Spieler '+won[0];scoreEl.append(p)
+}
+$('connection').textContent=players===1?'📱 Einzelspieler am iPad':'📱 Gemeinsames Spiel am selben iPad. Wähle den Spieler vor einem Treffer.';
+$('copyLink').textContent=players<4?'➕ Spieler hinzufügen':'✅ 4 Spieler ausgewählt';$('copyLink').disabled=players>=4;
+$('hint').textContent=stage==='hidden'?'Decke die Zahlenkarte auf und finde die gleiche Anzahl.':stage==='revealed'?'Finde '+deck[round]+' Tiere oder Früchte.':stage==='matched'?'Richtig! Spieler '+(last+1)+' hat einen Punkt.':'🎉 Alle '+level+' Karten gefunden. Noch eine Runde?';
+const board=$('cards');board.replaceChildren();let remaining=layout.filter(n=>!found.includes(n));
+if(!remaining.length){const empty=document.createElement('div');empty.className='empty';empty.style.gridColumn='1/-1';empty.textContent='🎉 Alle Karten gefunden!';board.append(empty)}
+else remaining.forEach(n=>board.append(item(n)))
+}
+$('flip').onclick=()=>{if(stage!=='hidden')return;stage='revealed';render()};
+$('next').onclick=()=>{if(stage!=='matched')return;round++;stage='hidden';render()};
+$('again').onclick=()=>reset();
+$('copyLink').onclick=()=>{if(players>=4)return;players++;render();notify('Spieler '+players+' hinzugefügt')};
+$('newRoom').textContent='🔄 Neues Spiel';
+$('newRoom').onclick=e=>{e.preventDefault();reset();notify('Neues Spiel gestartet')};
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{const l=Number(b.dataset.level);reset(l);notify('Schwierigkeit: 1–'+l)});
+reset();
+
+
+</script>
+</body></html>
